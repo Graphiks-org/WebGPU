@@ -13,6 +13,7 @@ Notable changes to WebGPU are recorded here. Entries follow [Keep a Changelog](h
 - Android `ArrayBuffer.wrap(address, size)`, a bounds-checked borrowed view over native memory.
 - `arraybuffer-benchmarks`, a CPU measurement harness for `ArrayBuffer` operations, with bilingual guides.
 - Publish the portable modules across the full KMP target matrix, including Android, Windows and ARM64 tvOS.
+- `browser`: `Queue.copyExternalImageToTexture(source, destination, copySize)` copies a browser-decoded image (`ImageBitmap`, `HTMLImageElement`, `HTMLCanvasElement`, `OffscreenCanvas`, `VideoFrame`) into a texture.
 
 ### Changed
 
