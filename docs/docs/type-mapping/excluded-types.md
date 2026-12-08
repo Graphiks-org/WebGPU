@@ -40,4 +40,6 @@ rather than in the portable API.
 
 By excluding these types, the implementation remains focused and avoids unnecessary dependencies on
 web-specific details. Browser-only types that an application still needs are provided by
-`webgpu-web-bindings` and `webgpu-browser`.
+`webgpu-web-bindings` and `webgpu-browser`: for example `GPUCopyExternalImageSourceInfo` and
+`GPUCopyExternalImageDestInfo`, which `webgpu-browser` exposes as `CopyExternalImageSourceInfo` and
+the `GPUQueue.copyExternalImageToTexture` extension.

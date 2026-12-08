@@ -6,6 +6,7 @@ import org.graphiks.webgpu.*
 import org.graphiks.webgpu.bindings.*
 
 import org.graphiks.webgpu.browser.mapper.map
+import org.graphiks.webgpu.browser.mapper.mapExternalImageDestination
 import kotlin.js.ExperimentalWasmJsInterop
 
 class Queue(val handler: WGPUQueue) : GPUQueue {
@@ -59,4 +60,23 @@ class Queue(val handler: WGPUQueue) : GPUQueue {
             map(size)
         )
     }
+}
+
+/**
+ * Copies a region of an image the browser has already decoded into a texture. Browser only: the
+ * native implementations do not expose this operation.
+ *
+ * See [GPUQueue.copyExternalImageToTexture in the WebGPU specification](https://www.w3.org/TR/webgpu/#GPUQueue-copyExternalImageToTexture).
+ */
+fun GPUQueue.copyExternalImageToTexture(
+    source: CopyExternalImageSourceInfo,
+    destination: GPUTexelCopyTextureInfo,
+    copySize: GPUExtent3D
+) {
+    check(this is Queue) { "copyExternalImageToTexture is only available on the browser implementation of GPUQueue" }
+    handler.copyExternalImageToTexture(
+        map(source),
+        mapExternalImageDestination(destination),
+        map(copySize)
+    )
 }
