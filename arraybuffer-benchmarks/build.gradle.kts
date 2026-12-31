@@ -77,7 +77,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":webgpu-api"))
+            implementation(project(":api"))
             implementation(libs.kotlinx.serialization.json)
         }
 

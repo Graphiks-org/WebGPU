@@ -5,18 +5,18 @@ plugins {
 }
 
 val libraryDescription = when (project.name) {
-    "webgpu-api" -> "Shared WebGPU API for Kotlin Multiplatform"
-    "webgpu-descriptors" -> "Descriptor implementations for the Graphiks WebGPU API"
-    "webgpu-web-bindings" -> "WebGPU JavaScript bindings and Kotlin JS/Wasm interop"
-    "webgpu-browser" -> "Browser implementation of the Graphiks WebGPU API for Kotlin JS and Wasm"
+    "api" -> "Shared WebGPU API for Kotlin Multiplatform"
+    "descriptors" -> "Descriptor implementations for the Graphiks WebGPU API"
+    "web-bindings" -> "WebGPU JavaScript bindings and Kotlin JS/Wasm interop"
+    "browser" -> "Browser implementation of the Graphiks WebGPU API for Kotlin JS and Wasm"
     "suite-core" -> "Execution contracts for Graphiks WebGPU validation cases"
     "suite-acid-tests" -> "Portable acid tests for the Graphiks WebGPU public API"
     "suite-demos" -> "Portable demonstrations of the Graphiks WebGPU public API"
     "suite-benchmarks" -> "Portable workloads and measurements for the Graphiks WebGPU API"
-    "webgpu-toolkit-core" -> "Generic WebGPU toolkit sessions and extension SPI for Kotlin Multiplatform"
-    "webgpu-toolkit-surface" -> "Presentation and window contracts for the Graphiks WebGPU toolkit"
-    "webgpu-toolkit-web" -> "Browser extension for the Graphiks WebGPU toolkit"
-    "webgpu-toolkit-tck" -> "Contract kit for Graphiks WebGPU toolkit extensions"
+    "toolkit-core" -> "Generic WebGPU toolkit sessions and extension SPI for Kotlin Multiplatform"
+    "toolkit-surface" -> "Presentation and window contracts for the Graphiks WebGPU toolkit"
+    "toolkit-web" -> "Browser extension for the Graphiks WebGPU toolkit"
+    "toolkit-tck" -> "Contract kit for Graphiks WebGPU toolkit extensions"
     else -> "Graphiks WebGPU for Kotlin Multiplatform"
 }
 
@@ -29,7 +29,7 @@ mavenPublishing {
         signAllPublications()
     }
 
-    coordinates(group.toString(), project.name.removePrefix("webgpu-"), version.toString())
+    coordinates(group.toString(), project.name, version.toString())
 
     pom {
         name.set(project.name)

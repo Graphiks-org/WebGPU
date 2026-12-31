@@ -21,13 +21,13 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            api(project(":webgpu-api"))
-            api(project(":webgpu-web-bindings"))
+            api(project(":api"))
+            api(project(":web-bindings"))
             implementation(libs.coroutines)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-            implementation(project(":webgpu-descriptors"))
+            implementation(project(":descriptors"))
             implementation(libs.coroutines.test)
         }
     }

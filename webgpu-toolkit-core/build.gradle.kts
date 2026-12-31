@@ -71,7 +71,7 @@ kotlin {
     sourceSets {
 
         commonMain.dependencies {
-            api(project(":webgpu-api"))
+            api(project(":api"))
             implementation(libs.coroutines)
         }
 
