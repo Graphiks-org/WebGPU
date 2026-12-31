@@ -2,16 +2,6 @@ plugins {
     id("com.vanniktech.maven.publish")
     id("org.jetbrains.dokka")
     id("dev.opensavvy.dokka-mkdocs")
-    base
-}
-
-// Artifact ids drop the "webgpu-" prefix (coordinates() below). Keep the archive file
-// names aligned with the published coordinates so the Gradle module metadata does not
-// mix two naming schemes (files[].name on-disk name vs files[].url published name).
-// The Android AAR keeps its unsuffixed file name under the -android coordinates — the
-// standard KMP+AGP shape; consumers resolve through the url field.
-base {
-    archivesName = project.name.removePrefix("webgpu-")
 }
 
 val libraryDescription = when (project.name) {
