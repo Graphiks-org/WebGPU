@@ -5,10 +5,10 @@ plugins {
 }
 
 val apiModules = listOf(
-    ":webgpu-api",
-    ":webgpu-descriptors",
-    ":webgpu-web-bindings",
-    ":webgpu-browser",
+    ":api",
+    ":descriptors",
+    ":web-bindings",
+    ":browser",
 ).map { project(it) }
 
 val copyWebGpuDokkaIntoMkDocs = tasks.register<Sync>("copyWebGpuDokkaIntoMkDocs") {

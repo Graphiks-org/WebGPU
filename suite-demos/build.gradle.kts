@@ -44,7 +44,7 @@ kotlin {
 
     sourceSets.commonMain.dependencies {
         api(project(":suite-core"))
-        implementation(project(":webgpu-descriptors"))
+        implementation(project(":descriptors"))
     }
     sourceSets.commonTest.dependencies {
         implementation(kotlin("test"))

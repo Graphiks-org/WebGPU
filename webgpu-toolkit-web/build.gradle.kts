@@ -21,9 +21,9 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            api(project(":webgpu-toolkit-surface"))
-            api(project(":webgpu-browser"))
-            implementation(project(":webgpu-descriptors"))
+            api(project(":toolkit-surface"))
+            api(project(":browser"))
+            implementation(project(":descriptors"))
             implementation(libs.coroutines)
         }
         commonTest.dependencies {

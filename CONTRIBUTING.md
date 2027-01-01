@@ -97,4 +97,6 @@ Automated dependency updates are exempt from the fork, branch-prefix, and templa
    git push upstream v1.0.0
    ```
 
-The Maven workflow runs `check` before publishing `webgpu-api`, `webgpu-descriptors`, `webgpu-web-bindings`, and `webgpu-browser`. Empty release tags and versions ending in `-SNAPSHOT` are rejected before upload. Only maintainers should initiate a release tag or manual publication.
+The Maven workflow runs `check` before publishing `api`, `descriptors`, `web-bindings`, and `browser`. Empty release tags and versions ending in `-SNAPSHOT` are rejected before upload. Only maintainers should initiate a release tag or manual publication.
+
+5. The Gradle project names match the published Maven coordinates (`api`, `descriptors`, `toolkit-core`…), so the archive files follow the coordinates (`api-jvm-…jar`). The source directories keep their historical `webgpu-*` names through the `projectDir` remaps in `settings.gradle.kts`. One exception is inherent to Kotlin Multiplatform on Android: the AAR file keeps its unsuffixed name (`api.aar`) under the `api-android` coordinates. Gradle module metadata records the on-disk name in `files[].name` and the published name in `files[].url`; resolution uses `url`, so these fields are informational. The Central snapshots repository serves only timestamped files — a `-SNAPSHOT` URL returns 404 by design; read `maven-metadata.xml` for the timestamped name before diagnosing a missing artifact.
