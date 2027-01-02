@@ -615,17 +615,13 @@ external interface WGPUQuerySetDescriptor : JsAny, WGPUObjectDescriptorBase {
 	var count: JsNumber  /* GPUSize32 */
 }
 
-external interface WGPUCanvasToneMapping : JsAny {
-	var mode: JsAny /* GPUCanvasToneMappingMode */
-}
-
 external interface WGPUCanvasConfiguration : JsAny {
 	var device: WGPUDevice  /* GPUDevice */
 	var format: String  /* GPUTextureFormat */
 	var usage: JsNumber  /* GPUTextureUsageFlags */
 	var viewFormats: JsArray<JsAny> /* sequence<GPUTextureFormat> */
 	var colorSpace: JsAny /* PredefinedColorSpace */
-	var toneMapping: WGPUCanvasToneMapping  /* GPUCanvasToneMapping */
+	var toneMapping: JsAny /* CanvasToneMapping */
 	var alphaMode: JsAny /* GPUCanvasAlphaMode */
 }
 

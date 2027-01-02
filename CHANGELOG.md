@@ -17,6 +17,7 @@ Notable changes to WebGPU are recorded here. Entries follow [Keep a Changelog](h
 
 ### Changed
 
+- Refresh the versioned WebGPU inputs and `webgpu-web-bindings`: `GPUCanvasConfiguration.toneMapping` now uses the external `CanvasToneMapping` type (`JsAny` in Kotlin), replacing the removed `GPUCanvasToneMapping` wrappers.
 - Maven coordinates follow the Graphiks naming norm: group `org.graphiks.webgpu`, artifactIds drop the `webgpu-` prefix — `org.graphiks.webgpu:api`, `:descriptors`, `:web-bindings`, `:browser`, `:toolkit-*`, `:suite-*` (previously `org.graphiks:webgpu-*` / `org.graphiks:suite-*`).
 - Rename the Gradle projects to their published coordinates — `api`, `descriptors`, `web-bindings`, `browser`, `specifications`, `toolkit-core`, `toolkit-surface`, `toolkit-web`, `toolkit-tck` — so the archive file names and the module metadata `files[].name`/`url` agree; the source directories keep their historical `webgpu-*` names.
 - `GPURequestAdapterOptions.featureLevel` now takes the `GPUFeatureLevel` enum (`Core` by default, or `Compatibility`) instead of `String`.
