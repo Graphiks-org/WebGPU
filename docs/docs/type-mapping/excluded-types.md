@@ -14,7 +14,10 @@ maintain a clean, platform-agnostic API.
 
 | Excluded type | Reason |
 |---------------|--------|
-| `GPUCanvasContext`, `GPUCanvasConfiguration`, `GPUCanvasAlphaMode`, `GPUCanvasToneMappingMode`, `GPUCanvasToneMapping` | These types are primarily used for web-based canvas operations. They are omitted from the core implementation but are provided by `webgpu-browser` for browser use. |
+| `GPUCanvasContext`, `GPUCanvasConfiguration`, `GPUCanvasAlphaMode` | These types are primarily used for web-based canvas operations. They are omitted from the core implementation but are provided by `webgpu-browser` for browser use. |
+
+WebGPU now references the external HTML `CanvasToneMapping` dictionary for
+`GPUCanvasConfiguration.toneMapping`; `webgpu-web-bindings` exposes that member as `JsAny`.
 
 The browser implementation exposes its own canvas types (`SurfaceConfiguration`,
 `PredefinedColorSpace`, `GPUCanvasAlphaMode`, `CanvasSurface`) in `org.graphiks.webgpu.browser`
